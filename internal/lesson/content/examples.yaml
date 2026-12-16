@@ -1,0 +1,94 @@
+- title: Binary search
+  python: |
+    def search(items, target):
+        low, high = 0, len(items) - 1
+        while low <= high:
+            middle = (low + high) // 2
+            if items[middle] == target:
+                return middle
+            if items[middle] < target:
+                low = middle + 1
+            else:
+                high = middle - 1
+        return -1
+
+    print(search([1, 3, 4, 7, 9, 12, 15], 12))
+  csharp: |
+    Console.WriteLine(Search(new[] { 1, 3, 4, 7, 9, 12, 15 }, 12));
+
+    static int Search(int[] items, int target)
+    {
+        int low = 0, high = items.Length - 1;
+        while (low <= high)
+        {
+            int middle = (low + high) / 2;
+            if (items[middle] == target)
+                return middle;
+            if (items[middle] < target)
+                low = middle + 1;
+            else
+                high = middle - 1;
+        }
+        return -1;
+    }
+- title: Breadth-first search
+  python: |
+    from collections import deque
+
+    graph = {
+        "A": ["B", "C"],
+        "B": ["A", "D"],
+        "C": ["A", "D"],
+        "D": ["B", "C", "E"],
+        "E": ["D"],
+    }
+
+    visited = {"A"}
+    queue = deque(["A"])
+    while queue:
+        node = queue.popleft()
+        print("visit", node)
+        for neighbor in graph[node]:
+            if neighbor not in visited:
+                visited.add(neighbor)
+                queue.append(neighbor)
+  csharp: |
+    var graph = new Dictionary<string, string[]>
+    {
+        ["A"] = new[] { "B", "C" },
+        ["B"] = new[] { "A", "D" },
+        ["C"] = new[] { "A", "D" },
+        ["D"] = new[] { "B", "C", "E" },
+        ["E"] = new[] { "D" },
+    };
+
+    var visited = new HashSet<string> { "A" };
+    var queue = new Queue<string>();
+    queue.Enqueue("A");
+    while (queue.Count > 0)
+    {
+        string node = queue.Dequeue();
+        Console.WriteLine("visit " + node);
+        foreach (string neighbor in graph[node])
+        {
+            if (visited.Add(neighbor))
+                queue.Enqueue(neighbor);
+        }
+    }
+- title: Fibonacci with recursion
+  python: |
+    def fib(n):
+        if n < 2:
+            return n
+        return fib(n - 1) + fib(n - 2)
+
+    print(fib(5))
+  csharp: |
+    Console.WriteLine(Fib(5));
+
+    static int Fib(int n)
+    {
+        if (n < 2)
+            return n;
+        return Fib(n - 1) + Fib(n - 2);
+    }

@@ -1,0 +1,14 @@
+Website = "https://github.com/gitbaloo/Leetal"
+
+[Details]
+Icon = "assets/icon.png"
+Name = "Leetal"
+ID = "io.github.gitbaloo.leetal"
+Version = "0.1.0"
+Build = 1
+
+[LinuxAndBSD]
+GenericName = "Algorithm trainer"
+Categories = ["Education", "ComputerScience"]
+Comment = "Learn data structures and algorithms by watching them run"
+Keywords = ["algorithms", "data structures", "python", "csharp"]

@@ -1,0 +1,139 @@
+id: trees
+title: Trees and recursion
+summary: Structures that branch, and functions that call themselves to explore them.
+body: |
+  In a **binary tree** each node has up to two children, *left* and *right*. The node at the top is the *root*, and nodes without children are *leaves*.
+
+  In a **binary search tree** everything to the left of a node is smaller than it, and everything to the right is larger or equal. Each comparison tells you which half to ignore, so finding a value takes about as many steps as the tree is tall.
+
+  ## Recursion
+
+  Every child is the root of a smaller tree. That makes trees a perfect fit for **recursion**, where a function solves a problem by calling itself on a smaller one. A recursive function needs two things:
+
+  1. A **base case** that it can answer right away. For trees this is usually *there is no node here*.
+  2. A **recursive case** that moves towards the base case.
+
+  ## In the demo
+
+  Below the tree you can see every call that has been made. The one with the pink outline is running, and the ones above it are waiting for it to finish.
+demo:
+  python: |
+    class Node:
+        def __init__(self, value):
+            self.value = value
+            self.left = None
+            self.right = None
+
+    def insert(node, value):
+        if node is None:
+            return Node(value)
+        if value < node.value:
+            node.left = insert(node.left, value)
+        else:
+            node.right = insert(node.right, value)
+        return node
+
+    root = None
+    for value in [5, 3, 8, 4]:
+        root = insert(root, value)
+  csharp: |
+    Node root = null;
+    foreach (int value in new[] { 5, 3, 8, 4 })
+        root = Insert(root, value);
+
+    static Node Insert(Node node, int value)
+    {
+        if (node == null)
+            return new Node(value);
+        if (value < node.Value)
+            node.Left = Insert(node.Left, value);
+        else
+            node.Right = Insert(node.Right, value);
+        return node;
+    }
+
+    class Node
+    {
+        public int Value;
+        public Node Left, Right;
+        public Node(int value) { Value = value; }
+    }
+exercises:
+  - id: tree-height
+    title: Height of a tree
+    prompt: |
+      Return the number of levels in a binary tree. An empty tree has height 0, and a single node has height 1.
+
+      A tree is one level taller than its tallest child.
+    python:
+      starter: |
+        class Node:
+            def __init__(self, value, left=None, right=None):
+                self.value = value
+                self.left = left
+                self.right = right
+
+        def height(node):
+            # What is the base case?
+            return -1
+      solution: |
+        class Node:
+            def __init__(self, value, left=None, right=None):
+                self.value = value
+                self.left = left
+                self.right = right
+
+        def height(node):
+            if node is None:
+                return 0
+            return 1 + max(height(node.left), height(node.right))
+      tests:
+        - { call: "height(Node(1, Node(2), Node(3, Node(4))))", want: "3" }
+        - { call: "height(Node(1, None, Node(2)))", want: "2" }
+        - { call: "height(Node(1))", want: "1" }
+        - { call: "height(None)", want: "0" }
+    csharp:
+      starter: |
+        int Height(Node node)
+        {
+            // What is the base case?
+            return -1;
+        }
+
+        class Node
+        {
+            public int Value;
+            public Node Left, Right;
+
+            public Node(int value, Node left = null, Node right = null)
+            {
+                Value = value;
+                Left = left;
+                Right = right;
+            }
+        }
+      solution: |
+        int Height(Node node)
+        {
+            if (node == null)
+                return 0;
+            return 1 + Math.Max(Height(node.Left), Height(node.Right));
+        }
+
+        class Node
+        {
+            public int Value;
+            public Node Left, Right;
+
+            public Node(int value, Node left = null, Node right = null)
+            {
+                Value = value;
+                Left = left;
+                Right = right;
+            }
+        }
+      tests:
+        - { call: "Height(new Node(1, new Node(2), new Node(3, new Node(4))))", want: "3" }
+        - { call: "Height(new Node(1, null, new Node(2)))", want: "2" }
+        - { call: "Height(new Node(1))", want: "1" }
+        - { call: "Height(null)", want: "0" }

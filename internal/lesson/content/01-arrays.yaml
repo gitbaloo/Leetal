@@ -1,0 +1,111 @@
+id: arrays
+title: Arrays and swapping
+summary: Values in a row, and the swap that most sorting is built on.
+body: |
+  An **array** keeps its values side by side, and each one has a number called its *index*. The first index is 0. Reading `items[3]` is just as fast as reading `items[0]`, because the computer can work out where to look.
+
+  ## Swapping
+
+  Many algorithms do nothing but compare two positions and swap them. **Bubble sort** is the simplest one:
+
+  1. Look at each pair of neighbours from left to right.
+  2. If the left one is larger, swap them.
+  3. Repeat until everything is in order.
+
+  After the first pass the largest value has *bubbled* to the end, so the next pass can stop one step earlier.
+
+  ## What does it cost?
+
+  With `n` values there are about `n × n / 2` comparisons. Twice as many values means four times as much work, which is written as **O(n²)**.
+
+  ## In the demo
+
+  - The arrow under the array shows where `j` is.
+  - Cells with a pink outline are being compared by the current line.
+  - Yellow means that a value just changed.
+demo:
+  python: |
+    def bubble_sort(items):
+        n = len(items)
+        for i in range(n):
+            for j in range(n - 1 - i):
+                if items[j] > items[j + 1]:
+                    items[j], items[j + 1] = items[j + 1], items[j]
+
+    numbers = [5, 2, 8, 1, 4]
+    bubble_sort(numbers)
+    print(numbers)
+  csharp: |
+    int[] numbers = { 5, 2, 8, 1, 4 };
+    BubbleSort(numbers);
+    Console.WriteLine(string.Join(", ", numbers));
+
+    static void BubbleSort(int[] items)
+    {
+        int n = items.Length;
+        for (int i = 0; i < n; i++)
+        {
+            for (int j = 0; j < n - 1 - i; j++)
+            {
+                if (items[j] > items[j + 1])
+                    (items[j], items[j + 1]) = (items[j + 1], items[j]);
+            }
+        }
+    }
+exercises:
+  - id: reverse-in-place
+    title: Reverse in place
+    prompt: |
+      Turn an array around **without making a new one**, then return it.
+
+      `[1, 2, 3, 4]` becomes `[4, 3, 2, 1]`.
+
+      Start with one index at each end and let them walk towards each other.
+    python:
+      starter: |
+        def reverse(items):
+            left = 0
+            right = len(items) - 1
+            # Swap, then move both indexes
+            return items
+      solution: |
+        def reverse(items):
+            left = 0
+            right = len(items) - 1
+            while left < right:
+                items[left], items[right] = items[right], items[left]
+                left += 1
+                right -= 1
+            return items
+      tests:
+        - { call: "reverse([1, 2, 3, 4])", want: "[4, 3, 2, 1]" }
+        - { call: "reverse([1, 2, 3])", want: "[3, 2, 1]" }
+        - { call: "reverse([7])", want: "[7]" }
+        - { call: "reverse([])", want: "[]" }
+    csharp:
+      starter: |
+        int[] Reverse(int[] items)
+        {
+            int left = 0;
+            int right = items.Length - 1;
+            // Swap, then move both indexes
+            return items;
+        }
+      solution: |
+        int[] Reverse(int[] items)
+        {
+            int left = 0;
+            int right = items.Length - 1;
+            while (left < right)
+            {
+                (items[left], items[right]) = (items[right], items[left]);
+                left++;
+                right--;
+            }
+            return items;
+        }
+      tests:
+        - { call: "Reverse(new[] { 1, 2, 3, 4 })", want: "new[] { 4, 3, 2, 1 }" }
+        - { call: "Reverse(new[] { 1, 2, 3 })", want: "new[] { 3, 2, 1 }" }
+        - { call: "Reverse(new[] { 7 })", want: "new[] { 7 }" }
+        - { call: "Reverse(new int[0])", want: "new int[0]" }

@@ -1,0 +1,147 @@
+id: linked-lists
+title: Linked lists
+summary: Nodes that each know the next one, and what happens when you redirect them.
+body: |
+  A **linked list** is a chain of *nodes*. Every node holds a value and a reference to the next node. The last one refers to nothing: `None` in Python and `null` in C#.
+
+  You only keep hold of the first node, the *head*. To reach the fifth value you have to walk past the first four.
+
+  ## Compared with an array
+
+  | | Array | Linked list |
+  |---|---|---|
+  | Read by index | O(1) | O(n) |
+  | Insert at the front | O(n) | O(1) |
+
+  ## Reversing
+
+  No value has to move to turn a list around. Each node only has to point the other way. The catch is that when you redirect a node, you lose track of the rest of the list, so you save it first.
+
+  ## In the demo
+
+  Watch the single chain split in two: `prev` is the part that is already reversed, and `head` is the part still to do. A yellow arrow was just redirected.
+demo:
+  python: |
+    class Node:
+        def __init__(self, value, next=None):
+            self.value = value
+            self.next = next
+
+    def reverse(head):
+        prev = None
+        while head is not None:
+            rest = head.next
+            head.next = prev
+            prev = head
+            head = rest
+        return prev
+
+    numbers = Node(1, Node(2, Node(3, Node(4))))
+    numbers = reverse(numbers)
+  csharp: |
+    var numbers = new Node(1, new Node(2, new Node(3, new Node(4))));
+    numbers = Reverse(numbers);
+
+    static Node Reverse(Node head)
+    {
+        Node prev = null;
+        while (head != null)
+        {
+            Node rest = head.Next;
+            head.Next = prev;
+            prev = head;
+            head = rest;
+        }
+        return prev;
+    }
+
+    class Node
+    {
+        public int Value;
+        public Node Next;
+
+        public Node(int value, Node next = null)
+        {
+            Value = value;
+            Next = next;
+        }
+    }
+exercises:
+  - id: list-length
+    title: Count the nodes
+    prompt: |
+      Return how many nodes a linked list has. An empty list is `None` in Python and `null` in C#.
+
+      `1 → 2 → 3` has length 3.
+    python:
+      starter: |
+        class Node:
+            def __init__(self, value, next=None):
+                self.value = value
+                self.next = next
+
+        def length(head):
+            # Walk from node to node and count
+            return -1
+      solution: |
+        class Node:
+            def __init__(self, value, next=None):
+                self.value = value
+                self.next = next
+
+        def length(head):
+            count = 0
+            while head is not None:
+                count += 1
+                head = head.next
+            return count
+      tests:
+        - { call: "length(Node(1, Node(2, Node(3))))", want: "3" }
+        - { call: "length(Node(5))", want: "1" }
+        - { call: "length(None)", want: "0" }
+    csharp:
+      starter: |
+        int Length(Node head)
+        {
+            // Walk from node to node and count
+            return -1;
+        }
+
+        class Node
+        {
+            public int Value;
+            public Node Next;
+
+            public Node(int value, Node next = null)
+            {
+                Value = value;
+                Next = next;
+            }
+        }
+      solution: |
+        int Length(Node head)
+        {
+            int count = 0;
+            while (head != null)
+            {
+                count++;
+                head = head.Next;
+            }
+            return count;
+        }
+
+        class Node
+        {
+            public int Value;
+            public Node Next;
+
+            public Node(int value, Node next = null)
+            {
+                Value = value;
+                Next = next;
+            }
+        }
+      tests:
+        - { call: "Length(new Node(1, new Node(2, new Node(3))))", want: "3" }
+        - { call: "Length(new Node(5))", want: "1" }
+        - { call: "Length(null)", want: "0" }
